@@ -1,0 +1,59 @@
+name: Protocol observation
+description: Submit a clean-room BLE observation from physical hardware
+title: "[Observation]: "
+labels:
+  - protocol-observation
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not attach APKs, extracted/decompiled material, identifiers, or private health data.
+  - type: input
+    id: device_name
+    attributes:
+      label: Advertising name
+      placeholder: Electronic Scale
+    validations:
+      required: true
+  - type: textarea
+    id: gatt
+    attributes:
+      label: Services and characteristics
+      description: Include UUIDs and Read/Write/Notify properties.
+    validations:
+      required: true
+  - type: textarea
+    id: procedure
+    attributes:
+      label: Controlled procedure
+      description: Explain exactly what was changed and what remained constant.
+    validations:
+      required: true
+  - type: textarea
+    id: packets
+    attributes:
+      label: Sanitized packet bytes
+      description: Remove identifiers and health data you do not intend to publish.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: confidence
+    attributes:
+      label: Confidence
+      options:
+        - Verified
+        - Observed
+        - Working
+        - Unknown
+    validations:
+      required: true
+  - type: checkboxes
+    id: clean_room
+    attributes:
+      label: Clean-room confirmation
+      options:
+        - label: This report is based on authorized physical-hardware observation and contains no proprietary application material.
+          required: true
+        - label: I have permission to publish all packet and health data included here.
+          required: true

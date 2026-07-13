@@ -1,0 +1,33 @@
+# Proprietary application packages and extracted/decompiled material are never
+# accepted in this clean-room repository.
+*.apk
+*.aab
+*.ipa
+*.dex
+*.dll
+*.so
+decompiled/
+extracted/
+
+# Raw captures may contain device identifiers or health data. Sanitize them
+# before converting relevant observations to Markdown.
+captures/raw/
+private/
+*.btsnoop
+*.pcap
+*.pcapng
+
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.user
+
+# Future implementation build output
+.build/
+build/
+dist/
+DerivedData/
+xcuserdata/
